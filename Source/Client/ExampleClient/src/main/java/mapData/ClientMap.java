@@ -2,6 +2,7 @@ package mapData;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Random;
 
 import org.slf4j.Logger;
@@ -210,5 +211,23 @@ public class ClientMap {
 
 	public int getEnemyXend() {
 		return enemyXend;
+	}
+	
+	public Optional<Coordinate> getTreasurePosition() {
+		for(Map.Entry<Coordinate, Field> entry : clientMap.entrySet()) {
+			if(entry.getValue().isTreasureHere()) {
+				return Optional.of(entry.getKey());
+			}
+		}
+		return Optional.empty();
+	}
+	
+	public Optional<Coordinate> getEnemyCastlePosition() {
+		for(Map.Entry<Coordinate, Field> entry : clientMap.entrySet()) {
+			if(entry.getValue().isEnemyCastleHere()) {
+				return Optional.of(entry.getKey());
+			}
+		}
+		return Optional.empty();
 	}
 }

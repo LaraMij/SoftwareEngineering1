@@ -46,7 +46,7 @@ public class CLIGameView implements PropertyChangeListener {
 
     private void updateMapInView(ClientMap map) {
     	
-      //   map.printMap();
+         map.printMap();
     	
     }
 }

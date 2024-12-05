@@ -173,6 +173,19 @@ public class MapValidator {
 		// in my own project in link bellow:
 		// https://stackoverflow.com/questions/16380026/implementing-bfs-in-java
 		// https://www.youtube.com/watch?v=mt0--BoHTLI&ab_channel=BrokeCoder
+		
+		/*
+		 * Inspiration for BFS algorithm was taken from 
+		 * 1. Source: Stack Overflow
+		 * 2. Name : Implementing bfs in java
+		 * 3. link to source : https://stackoverflow.com/questions/16380026/implementing-bfs-in-java
+		 * 
+		 * second source
+		 * 1. Source : BrokeCoder
+		 * 2. Name : Leetcode 733 - Flood Fill (using bfs)
+		 * 3. link to source : https://www.youtube.com/watch?v=mt0--BoHTLI&ab_channel=BrokeCoder
+		 * 
+		 * */
 
 		Set<Coordinate> visited = new HashSet<>();
 		Queue<Coordinate> queue = new LinkedList<>();
@@ -227,7 +240,7 @@ public class MapValidator {
 	}
 
 // Method to check if a coordinate is within the map bounds
-	private boolean isWithinMapBounds(Coordinate coord) {
+	public boolean isWithinMapBounds(Coordinate coord) {
 		int x = coord.getX();
 		int y = coord.getY();
 

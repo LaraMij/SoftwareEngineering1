@@ -2,10 +2,10 @@ package mapData;
 
 public enum EField {
 	GRASS(1),
-	MOUNTAIN(700),
-	WATER(200000);
+	MOUNTAIN(1000),
+	WATER(2000000);
 	
-	private final int weight;
+	private int weight;
 
     EField(int weight) {
         this.weight = weight;
@@ -13,5 +13,9 @@ public enum EField {
 
     public int getWeight() {
         return weight;
+    }
+    
+    public void increaseWeight(int weightToAdd) {
+    	this.weight = weight + weightToAdd;
     }
 }

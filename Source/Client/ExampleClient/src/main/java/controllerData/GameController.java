@@ -7,10 +7,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
+
+import java.util.Optional;
+
+import aiData.CoordinateHelper;
 import aiData.EPlayerMove;
 import aiData.PathFinder;
 import mapData.ClientMap;
 import mapData.Coordinate;
+import mapData.EField;
 import messagesbase.messagesfromclient.PlayerRegistration;
 import messagesbase.messagesfromserver.GameState;
 import modelData.GameProperties;
@@ -29,6 +34,7 @@ public class GameController {
 	//private boolean enemyFortFound = false;
 	private PathFinder pf;
 	private GameProperties gp;
+	int counterOfMoves = 0;
 
 	public GameController(String gameMode, String baseUrl, String gameId, GameProperties gp) {
 		network = new NetworkController(baseUrl, gameId);
@@ -107,6 +113,7 @@ public class GameController {
 	}
 
 	public void makeMove(List<Coordinate> helperListOfCoord, boolean checkForTreasure) {
+		
 		List<Coordinate> helperListOfCoordinates = helperListOfCoord;
 
 		ClientMap map = gp.getCurrentMap();
@@ -120,13 +127,35 @@ public class GameController {
 			EPlayerMove nextMove = moveQueue.peek();
 			System.out.println(nextMove.toString());
 			while (!helperListOfCoordinates.get(0).equals(myLocation)) {
+				Optional<Coordinate> coordTreasure = map.getTreasurePosition();
+				int lastIndex = helperListOfCoordinates.size()-1;
+				if(coordTreasure.isPresent() && !helperListOfCoordinates.get(lastIndex).equals(coordTreasure.get())) {
+					return;
+				}
+				Optional<Coordinate> coordECastle = map.getEnemyCastlePosition();
+				if(coordECastle.isPresent() && !helperListOfCoordinates.get(lastIndex).equals(coordECastle.get()) && !checkForTreasure) {
+					return;
+				}
 				System.out.println(helperListOfCoordinates.get(0).getCoordinatesToString());
 				System.out.println(myLocation.getCoordinatesToString());
 
+				counterOfMoves++;
+				System.out.println("this is my "+counterOfMoves + " move");
+				
 				network.sendMove(nextMove);
 				this.updateGameProperties();
 				map = gp.getCurrentMap();
 				myLocation = map.myPosition();
+				
+				CoordinateHelper coordHelper = new CoordinateHelper();
+				if(map.getClientMap().get(myLocation).getTerrain().equals(EField.MOUNTAIN)) {
+					List<Coordinate>myNeighbours = coordHelper.getNeighbors(myLocation);
+					for (int i = 0; i < myNeighbours.size(); i++) {
+						Coordinate current = myNeighbours.get(i);
+						visited.add(current);
+					}
+				}
+				visited.add(myLocation);
 
 				waitForMyTurn();
 				if (isGameOver()) {
@@ -176,10 +205,12 @@ public class GameController {
 	public void updateGameProperties() {
 		GameProperties newProperty = network.getNewGameProperties();
 		gp.updateProperties(newProperty);
+		
 	}
 
 	public void findMyTreasure() {
 		int count = 0;
+		CoordinateHelper coordHelper = new CoordinateHelper();
 		updateGameProperties();
 
 		waitForMyTurn();
@@ -192,8 +223,16 @@ public class GameController {
 			pf = new PathFinder(map);
 			Coordinate start = pf.findMyPlayerPosition();
 			visited.add(start);
-			Coordinate goal = pf.getRandomUnvisitedGrass(visited, true);
-			Map<Coordinate, Coordinate> listOfCoordinates = pf.calculateShortestPath(start, goal, canCrossToEnemy);
+			if(map.getClientMap().get(start).getTerrain().equals(EField.MOUNTAIN)) {
+				List<Coordinate>myNeighbours = coordHelper.getNeighbors(start);
+				for (int i = 0; i < myNeighbours.size(); i++) {
+					Coordinate current = myNeighbours.get(i);
+					visited.add(current);
+				}
+			}
+			//Coordinate goal = pf.getRandomUnvisitedGrass(visited, true);
+			Coordinate goal = pf.getGoal(map, visited, gp.isTreasureFound());
+			Map<Coordinate, Coordinate> listOfCoordinates = pf.calculateShortestPath(start, goal, canCrossToEnemy,visited);
 			List<EPlayerMove> listOfMoves = pf.reconstructPath(listOfCoordinates, start, goal);
 			List<Coordinate> helperListOfCoord = pf.convertPreviousPathsToOrderedList(listOfCoordinates, start, goal);
 			if (listOfMoves.isEmpty()) {
@@ -205,19 +244,25 @@ public class GameController {
 			/*
 			 * for (EPlayerMove move : moveQueue) { System.out.println(move); }
 			 */
+			/*
 			for (int i = 0; i < helperListOfCoord.size(); i++) {
 
 				Coordinate current = helperListOfCoord.get(i);
+				EField currentField = map.getClientMap().get(current).getTerrain();
+				if(currentField==EField.MOUNTAIN) {
+					
+				}
 				visited.add(current);
 				System.out.print(" " + count++ + ". " + current.getCoordinatesToString());
-			}
+			} */
 			makeMove(helperListOfCoord, true);
 			
+			/*
 			int secondCounter = 0;
 			for(Coordinate coord : visited) {
 				System.out.println(secondCounter++ +" "+coord.getCoordinatesToString());
-			}
-
+			} */
+			System.out.println("size of my visited list at the start of looking for my treasure is " + visited.size());
 			this.updateGameProperties();
 
 			System.out.println("/");
@@ -228,7 +273,7 @@ public class GameController {
 
 	public void findEnemyCastle() {
 		int count = 0;
-
+        CoordinateHelper coordHelper = new CoordinateHelper();
 		waitForMyTurn();
 		if (isGameOver()) {
 
@@ -241,8 +286,16 @@ public class GameController {
 			pf.setCopyOfClientMap(map);
 			Coordinate start = pf.findMyPlayerPosition();
 			visited.add(start);
-			Coordinate goal = pf.getRandomUnvisitedGrass(visited, false);
-			Map<Coordinate, Coordinate> listOfCoordinates = pf.calculateShortestPath(start, goal, canCrossToEnemy);
+			if(map.getClientMap().get(start).getTerrain().equals(EField.MOUNTAIN)) {
+				List<Coordinate>myNeighbours = coordHelper.getNeighbors(start);
+				for (int i = 0; i < myNeighbours.size(); i++) {
+					Coordinate current = myNeighbours.get(i);
+					visited.add(current);
+				}
+			}
+			//Coordinate goal = pf.getRandomUnvisitedGrass(visited, false);
+			Coordinate goal = pf.getGoal(map, visited, true);
+			Map<Coordinate, Coordinate> listOfCoordinates = pf.calculateShortestPath(start, goal, canCrossToEnemy,visited);
 			List<EPlayerMove> listOfMoves = pf.reconstructPath(listOfCoordinates, start, goal);
 			List<Coordinate> helperListOfCoord = pf.convertPreviousPathsToOrderedList(listOfCoordinates, start, goal);
 			
@@ -252,19 +305,21 @@ public class GameController {
 			
 			pf.printMoves(listOfMoves);
 			initializeMoves(listOfMoves);
-			
+			/*
 			for (int i = 0; i < helperListOfCoord.size(); i++) {
 
 				Coordinate current = helperListOfCoord.get(i);
 				visited.add(current);
 				System.out.print(" " + count++ + ". " + current.getCoordinatesToString());
-			}
+			}*/
 			
 			makeMove(helperListOfCoord, false);
+			System.out.println("size of my visited list at the start of looking for my enemy is " + visited.size());
+			/*
 			int secondCounter = 0;
 			for(Coordinate coord : visited) {
 				System.out.println(secondCounter++ +" "+coord.getCoordinatesToString());
-			}
+			} */
 
 		}
 	}

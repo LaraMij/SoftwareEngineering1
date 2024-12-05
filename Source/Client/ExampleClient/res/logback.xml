@@ -11,7 +11,7 @@
 
    <!-- We can set the logging behaviour for specific packages, e.g. package "client" and it's sub-packages -->
    <logger name="client" level="ERROR"/>
-   <logger name="halfMapGeneration" level="ERROR"/>
+   <logger name="halfMapGeneration" level="TRACE"/>
    <logger name="networkData" level="ERROR"/>
    <logger name="mapData" level="ERROR"/>
    <logger name="controllerData" level="ERROR"/>

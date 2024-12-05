@@ -10,6 +10,7 @@ import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
@@ -88,6 +89,19 @@ public class PathFinder {
 
 		return coordOfMyPlayer;
 	}
+	
+	public Coordinate getGoal(ClientMap map,Set<Coordinate>visited, boolean tresureCollected) {
+		Optional<Coordinate>coordinate = map.getTreasurePosition();
+		if(coordinate.isPresent()) {
+			return coordinate.get();
+		}
+		Optional<Coordinate>castleCoord = map.getEnemyCastlePosition();
+		if(tresureCollected && castleCoord.isPresent()) {
+			return castleCoord.get();
+		}
+		return getRandomUnvisitedGrass(visited,!tresureCollected);
+		
+	}
 
 	public Coordinate getRandomUnvisitedGrass(Set<Coordinate> visited, boolean isMyHalf) {
 		for (Map.Entry<Coordinate, Field> entry : copyOfClientMap.entrySet()) {
@@ -115,8 +129,42 @@ public class PathFinder {
 
 	}
 
-//disjekstra algorithm https://github.com/geekific-official/geekific-youtube/blob/main/graph-theory/dijkstra/src/main/java/com/youtube/geekific/Dijkstra.java
+//dijkstra algorithm was inspired by following tutorials:
+//https://github.com/geekific-official/geekific-youtube/blob/main/graph-theory/dijkstra/src/main/java/com/youtube/geekific/Dijkstra.java
 //https://www.geeksforgeeks.org/dijkstras-shortest-path-algorithm-in-java-using-priorityqueue/
+	
+	/*
+	 * Citation of my first inspiration, in this case i used their copyright their posted directly in their github as a citation 
+	 * links to the code is in comment above this one
+	 * MIT License
+	 *
+	 * Copyright (c) 2024 Geekific (https://www.youtube.com/c/Geekific)
+	 *
+	 * Permission is hereby granted, free of charge, to any person obtaining a copy
+	 * of this software and associated documentation files (the "Software"), to deal
+	 * in the Software without restriction, including without limitation the rights
+	 * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+	 * copies of the Software, and to permit persons to whom the Software is
+	 * furnished to do so, subject to the following conditions:
+	 *
+	 * The above copyright notice, Geekific's channel link and this permission notice
+	 * shall be included in all copies or substantial portions of the Software.
+	 *
+	 * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+	 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+	 * FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+	 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+	 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+	 * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+	 * SOFTWARE.
+	 * 
+	 * 
+	 * second source for inspiration
+	 * 
+	 * 1. Source : Geekific
+	 * 2. Name : Dijkstra’s shortest path algorithm in Java using PriorityQueue
+	 * 3. Source link : https://www.geeksforgeeks.org/dijkstras-shortest-path-algorithm-in-java-using-priorityqueue/
+	 */
 
 	public List<EPlayerMove> reconstructPath(Map<Coordinate, Coordinate> previousPaths, Coordinate start,
 			Coordinate goal) {
@@ -135,7 +183,7 @@ public class PathFinder {
 		return moves;
 	}
 
-	public Map<Coordinate, Coordinate> calculateShortestPath(Coordinate start, Coordinate goal, boolean isEnemy) {
+	public Map<Coordinate, Coordinate> calculateShortestPath(Coordinate start, Coordinate goal, boolean isEnemy,Set<Coordinate>visited) {
 		Map<Coordinate, Integer> distances = new HashMap<>();
 		Map<Coordinate, Coordinate> previousPaths = new HashMap<>();
 		Set<Coordinate> settledPaths = new HashSet<>();
@@ -157,8 +205,11 @@ public class PathFinder {
 					isEnemyTeretory).entrySet()) {
 				Coordinate neighbor = neighborEntry.getKey();
 				if (!settledPaths.contains(neighbor)) {
-					int newDistance = distances.get(currentPath)
-							+ copyOfClientMap.get(neighbor).getTerrain().getWeight();
+					
+					if(visited.contains(neighbor)) {
+						copyOfClientMap.get(neighbor).getTerrain().increaseWeight(30);
+					} 
+					int newDistance = distances.get(currentPath) + copyOfClientMap.get(neighbor).getTerrain().getWeight();
 					if (newDistance < distances.get(neighbor)) {
 						distances.put(neighbor, newDistance);
 						previousPaths.put(neighbor, currentPath);

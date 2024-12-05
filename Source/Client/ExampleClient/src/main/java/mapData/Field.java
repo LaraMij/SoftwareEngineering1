@@ -27,6 +27,14 @@ public ETreasure getTreasureState() {
 public void setTreasureState(ETreasure treasureState) {
 	this.treasureState = treasureState;
 }
+
+public boolean isTreasureHere() {
+	return (this.treasureState.equals(ETreasure.MY_TREASURE));
+}
+
+public boolean isEnemyCastleHere() {
+	return (this.fortPosition.equals(EFortPosition.ENEMY_FORT));
+}
 public EFortPosition getFortPosition() {
 	return fortPosition;
 }

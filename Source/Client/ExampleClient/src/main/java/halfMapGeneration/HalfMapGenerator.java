@@ -4,6 +4,7 @@ import mapData.Field;
 import mapData.ClientMap;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
@@ -35,8 +36,8 @@ public class HalfMapGenerator {
 
 	public void generateHalfMap() {
 		mapWithOnlyGrassFields();
-		addOtherFieldsToMap(EField.MOUNTAIN, minMountains);
 		addOtherFieldsToMap(EField.WATER, minWater);
+		addOtherFieldsToMap(EField.MOUNTAIN, minMountains);
 		setCastleOnGrassField();
 		boolean isMapValid = validator.checkIfCornersAreWalkable(generatedHalfMap);
 		boolean isEnoughWater = validator.isEnoughWater(generatedHalfMap);
@@ -80,10 +81,24 @@ public class HalfMapGenerator {
 		// it keeps generating cards with wrong amount of water and mouintain fields so
 		// i am trying to go around it a bit
 		int minFields = minRequeriedFields + 1;
+		/*
 		if (chosenTerrain == EField.MOUNTAIN) {
 			minFields = 15;
-		}
+		} */
+        if(chosenTerrain == EField.MOUNTAIN) {
+        	minFields=15;
+        	while (placedCount <= minFields) {
+    			int x = random.nextInt(rows);
+    			int y = random.nextInt(columns);
 
+    			Coordinate coord = new Coordinate(x, y);
+    			if(canPlaceMouintain(coord)) {
+    			generatedHalfMap.put(coord,
+    					new Field(chosenTerrain, EFortPosition.NO_FORT, ETreasure.NO_TREASURE, EPlayerPosition.NO_PLAYER));
+    			placedCount++; }
+    		}
+        }else if(chosenTerrain == EField.WATER) {
+        	minFields=10;
 		while (placedCount <= minFields) {
 			int x = random.nextInt(rows);
 			int y = random.nextInt(columns);
@@ -93,8 +108,43 @@ public class HalfMapGenerator {
 					new Field(chosenTerrain, EFortPosition.NO_FORT, ETreasure.NO_TREASURE, EPlayerPosition.NO_PLAYER));
 			placedCount++;
 		}
-
+       }
 	}
+	
+	public boolean canPlaceMouintain(Coordinate coord) {
+		List<Coordinate> neighbours = getNeighbors(coord);
+		for(Coordinate cord: neighbours) {
+			if(!validator.isWithinMapBounds(coord)) {
+				neighbours.remove(cord);
+			}
+		}
+		int count = 0;
+		for(Coordinate cord : neighbours) {
+		  EField currentField = generatedHalfMap.get(coord).getTerrain();
+		  if(currentField == EField.GRASS) {
+			  count++;
+		  }
+		}
+		
+		if(count>6) {
+			return true;
+		}
+		return false;
+	}
+	
+
+	    private List<Coordinate> getNeighbors(Coordinate coord) {
+	        int x = coord.getX();
+	        int y = coord.getY();
+	        return List.of(
+	                new Coordinate(x - 1, y), new Coordinate(x + 1, y),
+	                new Coordinate(x, y - 1), new Coordinate(x, y + 1),
+	                new Coordinate(x+1,y-1), new Coordinate (x-1,y-1),
+	                new Coordinate(x-1,y+1), new Coordinate(x+1,y+1)
+	        );
+	    }
+	    
+	
 
 	/*
 	 * i am choosing a random grass field to put the fort on, if the field chosen is
