@@ -161,7 +161,7 @@ public class PathFinder {
 	 * 
 	 * second source for inspiration
 	 * 
-	 * 1. Source : Geekific
+	 * 1. Source : Geeksforgeeks
 	 * 2. Name : Dijkstra’s shortest path algorithm in Java using PriorityQueue
 	 * 3. Source link : https://www.geeksforgeeks.org/dijkstras-shortest-path-algorithm-in-java-using-priorityqueue/
 	 */
