@@ -1,6 +1,5 @@
 package mapData;
 
-import java.security.KeyStore.Entry;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
@@ -8,21 +7,8 @@ import java.util.Random;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import halfMapGeneration.MapValidator;
-
 public class ClientMap {
-	/*
-	public ClientMap(Map<Coordinate, Field> clientMap,int rows,int columns,Map<EPlayerPosition,Coordinate>allPositions) {
-		super();
-		this.setClientMap(clientMap);
-		this.rows = rows;
-		this.columns = columns;
-		this.setAllPlayerPositionsOnClientMap(allPositions);
-		printMap();
-	//	if(clientMap.isEmpty()) {
-			//add exception
-		//} 
-	} */
+
 	
 	public ClientMap(Map<Coordinate,Field>clientMap,int rows,int columns) {
 		
@@ -30,17 +16,23 @@ public class ClientMap {
 		this.setClientMap(clientMap);
 		this.rows = rows;
 		this.columns = columns;
-		printMap();
+	}
+	public ClientMap() {
+		// TODO Auto-generated constructor stub
 	}
 	private static Logger logger = LoggerFactory.getLogger(ClientMap.class);
 	private Map<Coordinate,Field>clientMap= new HashMap<>();
-	private Map<EPlayerPosition,Coordinate>allPlayerPositionsOnClientMap = new HashMap<>();
+	//private Map<EPlayerPosition,Coordinate>allPlayerPositionsOnClientMap = new HashMap<>();
 	private int rows=0;
 	private int columns=0;
 	private int myHalfStartPointX;
 	private int myHalfStartPointY;
 	private int myHalfEndPointX;
 	private int myHalfEndPointY;
+	private int enemyYstart;
+	private int enemyYend;
+	private int enemyXstart;
+	private int enemyXend;
 	private Random random = new Random();
 	
 	public Coordinate myPosition() {
@@ -75,27 +67,39 @@ public class ClientMap {
 		if(rows==20 && columns==5) {
 			this.myHalfEndPointY = 4;
 			this.myHalfStartPointY = 0;
+			this.enemyYend = 4;
+			this.enemyYstart = 0;
 			
 			if(myPlayersX<=9) {
 				myHalfStartPointX = 0;
 			    myHalfEndPointX = 9; 
+				this.enemyXstart = 10;
+			    this.enemyXend = 19; 
 			    logger.info("I am on the left side");
 			}else {
 				myHalfStartPointX = 10;
 			    myHalfEndPointX = 19;
+				this.enemyXstart = 0;
+			    this.enemyXend = 9;
 			    logger.info("I am on the right side");
 			}
 			
 		}else if(rows==10 && columns==10) {
 			this.myHalfEndPointX = 9;
 			this.myHalfStartPointX = 0;
+			this.enemyXstart = 0;
+		    this.enemyXend = 9;
 			if(myPlayersY<=4) {
 				this.myHalfStartPointY = 0;
 				this.myHalfEndPointY = 4;
+				this.enemyYstart = 5;
+				this.enemyYend = 9;
 				logger.info("I am on the up side");
 			}else {
 				this.myHalfStartPointY = 5;
 				this.myHalfEndPointY = 9;
+				this.enemyYstart = 0;
+				this.enemyYend = 4;
 				logger.info("i am on the down side");
 			}
 			
@@ -104,21 +108,71 @@ public class ClientMap {
 		}
 	}
 	
+
 	public void printMap() {
 	    for (int y = 0; y < columns; y++) {  
 	        for (int x = 0; x < rows; x++) { 
 	            Coordinate coord = new Coordinate(x, y);
 	            Field field = clientMap.get(coord);
 	            if (field == null) {
-	                System.out.print("EMPTY "); 
+	                System.out.print("EMPTY ");  
 	            } else {
-	                EField terrain = field.getTerrain();
-	                System.out.print(terrain + " ");
+	                displayThisInfo(field);
+	                System.out.print("  ");
 	            }
 	        }
 	        System.out.println();
 	    }
 	}
+	
+	public void displayThisInfo(Field field) {
+		String displayedString = "";
+		switch(field.getTerrain()) {
+		case GRASS:
+			displayedString="G";
+			break;
+		case WATER:
+			displayedString="W";
+			break;
+		case MOUNTAIN:
+			displayedString="M";
+			break;
+		default:
+			break;	
+		}
+		
+		switch(field.getPlayerPosition()) {
+		case MY_PLAYER:
+			displayedString="L";
+			break;
+		case ENEMY:
+			displayedString="E";
+		    break;
+		default:
+			break;		    
+		}
+		switch(field.getTreasureState()) {
+		case MY_TREASURE:
+			displayedString="T";
+			break;
+		default:
+			break;
+		}
+		
+		switch(field.getFortPosition()) {
+		case MY_FORT:
+			displayedString="F";
+		    break;
+		case ENEMY_FORT:
+			displayedString="A-ENEMY-FOUND";
+			break;
+		default:
+			break;
+		}
+		
+		System.out.print(displayedString);
+	}
+	
 	public Map<Coordinate,Field> getClientMap() {
 		return clientMap;
 	}
@@ -140,5 +194,21 @@ public class ClientMap {
 
 	public int getMyHalfEndPointY() {
 		return myHalfEndPointY;
+	}
+
+	public int getEnemyYstart() {
+		return enemyYstart;
+	}
+
+	public int getEnemyYend() {
+		return enemyYend;
+	}
+
+	public int getEnemyXstart() {
+		return enemyXstart;
+	}
+
+	public int getEnemyXend() {
+		return enemyXend;
 	}
 }

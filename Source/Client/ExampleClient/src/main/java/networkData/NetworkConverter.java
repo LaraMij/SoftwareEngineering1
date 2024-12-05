@@ -37,10 +37,12 @@ import messagesbase.messagesfromserver.FullMap;
 import messagesbase.messagesfromserver.FullMapNode;
 import messagesbase.messagesfromserver.GameState;
 import messagesbase.messagesfromserver.PlayerState;
+import modelData.GameProperties;
 import messagesbase.messagesfromserver.ETreasureState;
 import messagesbase.messagesfromserver.EPlayerPositionState;
 import playerData.EPlayerState;
 
+//TODO gamestate to gameproperties
 public class NetworkConverter {
 private HalfMapGenerator map = new HalfMapGenerator();
 private static Logger logger = LoggerFactory.getLogger(NetworkConverter.class);
@@ -121,9 +123,9 @@ public EMove convertToServerMove(EPlayerMove move) {
 	};
 }
 
-public EPlayerState getPlayerStateUpdate(ResponseEnvelope<GameState> resultReg, String playerId) {
-	GameState data = resultReg.getData().get();
-	EPlayerGameState playerState = data.getPlayers()
+public EPlayerState getPlayerStateUpdate(GameState gameState, String playerId) {
+	
+	EPlayerGameState playerState = gameState.getPlayers()
             								.stream()
             								.filter(p -> p.getUniquePlayerID().equals(playerId))
             								.map(PlayerState::getState).findFirst().orElse(EPlayerGameState.MustWait);
@@ -145,42 +147,60 @@ public boolean isTreasureFound(GameState serverState, String playerID) {
 	    throw new IllegalArgumentException("Player not found with ID: " + playerID);
 }
 
+
+
+
 public ClientMap convertGameMap(GameState serverState) {
-    Set<Integer> setOfXs = new HashSet<>();
-    Set<Integer> setOfYs = new HashSet<>();
+	Set<Integer> setOfXs = new HashSet<>();
+	Set<Integer> setOfYs = new HashSet<>();
 	GameState gameState = serverState;
 	FullMap serverMap = gameState.getMap();
-    Map<Coordinate,Field>myMap= new HashMap<>();
+	Map<Coordinate, Field> myMap = new HashMap<>();
 //    Map<EPlayerPosition,Coordinate>allPlayerPositionsOnClientMap = new HashMap<>();
-    Collection<FullMapNode> serverMapNodes=serverMap.getMapNodes();
-    List<FullMapNode> listOfServerMapNodes = new ArrayList<>(serverMapNodes);
-    Coordinate myPlayerIsHere=new Coordinate();
-    for(int i=0;i<listOfServerMapNodes.size();i++) {
-    	FullMapNode currentNode = listOfServerMapNodes.get(i);
-        if (currentNode == null) {
-            System.err.println("Null node at index " + i);
-            continue; // Skip this node
-        }
-    	//Field(EField terrain, EFortPosition fortPosition, ETreasureState treasureState, EPlayerPosition playerPosition) {
-    	EField currentTerrain = convertTerrainToField(currentNode.getTerrain());
-    	EFortPosition currentFortPosition = convertFortStateToFortPosition(currentNode.getFortState());
-    	ETreasure currentTreasureState = convertTreasureStateToTreasure(currentNode.getTreasureState());
-    	EPlayerPosition currentPosition = convertToMyPlayerPosition(currentNode.getPlayerPositionState()); 	
-    	if(currentPosition == EPlayerPosition.MY_PLAYER ||currentPosition == currentPosition.BOTH_PLAYERS) {
-    		System.out.println("my position from server is " + currentNode.toString());
-    	}
-    	setOfXs.add(currentNode.getX());
-    	setOfYs.add(currentNode.getY());
-    	Field currentField = new Field(currentTerrain,currentFortPosition,currentTreasureState,currentPosition);
-    	Coordinate currentCoordinate = new Coordinate(currentNode.getX(),currentNode.getY());
-    	myMap.put(currentCoordinate, currentField);
-    	//allPlayerPositionsOnClientMap.put(currentPosition,currentCoordinate);
-    }
-    
-    logger.info("set of x size {}, set of y size {}", setOfXs.size(),setOfYs.size());
-	ClientMap convertedMap = new ClientMap(myMap,setOfXs.size(),setOfYs.size());
+	Collection<FullMapNode> serverMapNodes = serverMap.getMapNodes();
+	List<FullMapNode> listOfServerMapNodes = new ArrayList<>(serverMapNodes);
+	Coordinate myPlayerIsHere = new Coordinate();
+	
+	
+	for (int i = 0; i < listOfServerMapNodes.size(); i++) {
+		FullMapNode currentNode = listOfServerMapNodes.get(i);
+		if (currentNode == null) {
+			System.err.println("Null node at index " + i);
+			continue; // Skip this node
+		}
+		// Field(EField terrain, EFortPosition fortPosition, ETreasureState
+		// treasureState, EPlayerPosition playerPosition) {
+		EField currentTerrain = convertTerrainToField(currentNode.getTerrain());
+		EFortPosition currentFortPosition = convertFortStateToFortPosition(currentNode.getFortState());
+		ETreasure currentTreasureState = convertTreasureStateToTreasure(currentNode.getTreasureState());
+		EPlayerPosition currentPosition = convertToMyPlayerPosition(currentNode.getPlayerPositionState());
+		
+		if (currentPosition == EPlayerPosition.MY_PLAYER || currentPosition == currentPosition.BOTH_PLAYERS) {
+			System.out.println("my position from server is " + currentNode.toString());
+		}
+		
+		setOfXs.add(currentNode.getX());
+		setOfYs.add(currentNode.getY());
+		Field currentField = new Field(currentTerrain, currentFortPosition, currentTreasureState, currentPosition);
+		Coordinate currentCoordinate = new Coordinate(currentNode.getX(), currentNode.getY());
+		myMap.put(currentCoordinate, currentField);
+		// allPlayerPositionsOnClientMap.put(currentPosition,currentCoordinate);
+	}
+
+	logger.info("set of x size {}, set of y size {}", setOfXs.size(), setOfYs.size());
+	ClientMap convertedMap = new ClientMap(myMap, setOfXs.size(), setOfYs.size());
 	return convertedMap;
-	//convertedMap.determineMyHalfOfFullMap(myPlayerIsHere,setOfXs.size(),setOfYs.size());
+	// convertedMap.determineMyHalfOfFullMap(myPlayerIsHere,setOfXs.size(),setOfYs.size());
 }
 
-}
+public GameProperties getGameProperties(GameState gameState, String playerID) {
+	ClientMap newMap = convertGameMap(gameState);
+	EPlayerState newState = getPlayerStateUpdate(gameState, playerID);
+	boolean myTreasureFound = isTreasureFound(gameState, playerID);
+	
+	GameProperties gp = new GameProperties(newMap,myTreasureFound,newState);
+	
+	return gp;
+}	
+
+}

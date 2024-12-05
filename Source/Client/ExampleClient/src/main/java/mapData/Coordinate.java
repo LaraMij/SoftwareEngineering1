@@ -24,7 +24,7 @@ public void setY(int y) {
 	this.y = y;
 }
 public String getCoordinatesToString(){
-	return "x is " + x + "y is " + y; 
+	return "x is: " + x + " y is: " + y; 
 }
 
 @Override

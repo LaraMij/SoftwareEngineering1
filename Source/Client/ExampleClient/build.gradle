@@ -55,8 +55,13 @@ repositories {
 // Specifies the expected java versions
 // Note, not all libraries officially support higher/lower versions
 // So we recommend to install and use the version given below
-sourceCompatibility = JavaVersion.VERSION_21
-targetCompatibility = JavaVersion.VERSION_21
+//sourceCompatibility = JavaVersion.VERSION_21
+//targetCompatibility = JavaVersion.VERSION_21
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
 
 dependencies {
 	// you will need an up to date gradle version for the Java version used this course. This project and its gradle wrapper is configured accordingly

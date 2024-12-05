@@ -2,8 +2,8 @@ package mapData;
 
 public enum EField {
 	GRASS(1),
-	MOUNTAIN(10),
-	WATER(20000);
+	MOUNTAIN(700),
+	WATER(200000);
 	
 	private final int weight;
 

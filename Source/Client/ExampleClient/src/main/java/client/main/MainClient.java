@@ -1,5 +1,7 @@
 package client.main;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
@@ -12,15 +14,20 @@ import messagesbase.messagesfromclient.PlayerRegistration;
 import messagesbase.ResponseEnvelope;
 import messagesbase.messagesfromclient.ERequestState;
 import messagesbase.messagesfromserver.GameState;
+import modelData.GameProperties;
+import networkData.NetworkConverter;
 import reactor.core.publisher.Mono;
-
+import viewData.CLIGameView;
 import halfMapGeneration.HalfMapGenerator;
 
 public class MainClient {
 	//test
 	
 	public static void main(String[] args) {
+		Logger logger = LoggerFactory.getLogger(MainClient.class);  
 		GameController controller;
+		GameProperties gameProperties = new GameProperties();
+		CLIGameView view = new CLIGameView(gameProperties);
 		try {
 
 			String gameMode = args[0];
@@ -33,12 +40,13 @@ public class MainClient {
 		/*	String sGameMode = args[3];
 			String sbaseUrl = args[4];
 			String sgameID = args[5]; */
-			controller = new GameController(gameMode, baseUrl, gameId);
+			controller = new GameController(gameMode, baseUrl, gameId,gameProperties);
 			controller.playGame();
 		//	new GameController(sGameMode,sbaseUrl,sgameID);
 			
 			
 		} catch (Exception e) {
+			logger.info("Error in MainClient: " + e.getMessage() );
 			System.out.println("Error in MainClient: " + e.getMessage()  );
 			e.printStackTrace();
 		}

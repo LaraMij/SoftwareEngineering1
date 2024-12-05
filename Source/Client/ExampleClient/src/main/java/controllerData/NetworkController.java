@@ -24,6 +24,7 @@ import messagesbase.messagesfromclient.PlayerMove;
 import messagesbase.messagesfromclient.PlayerRegistration;
 import messagesbase.messagesfromserver.EPlayerGameState;
 import messagesbase.messagesfromserver.GameState;
+import modelData.GameProperties;
 import messagesbase.messagesfromserver.FullMap;
 import networkData.NetworkConverter;
 import playerData.EPlayerState;
@@ -34,7 +35,8 @@ public class NetworkController {
 	private WebClient baseWebClient;
 	private String gameID;
 	private NetworkConverter converter = new NetworkConverter();
-	private static Logger logger = LoggerFactory.getLogger(NetworkConverter.class);  
+	private static Logger logger = LoggerFactory.getLogger(NetworkConverter.class); 
+	private String playerID;
 	
 	public NetworkController(String baseURL, String gameID) {
 		this.gameID = gameID;
@@ -47,7 +49,7 @@ public class NetworkController {
 		return this.gameID;
 	}
 
-	public String playerRegistration(PlayerRegistration player) {
+	public void playerRegistration(PlayerRegistration player) {
 		
 
 		Mono<ResponseEnvelope> webAccess = baseWebClient.method(HttpMethod.POST).uri("/" + gameID + "/players")
@@ -60,12 +62,11 @@ public class NetworkController {
 		} else {
 			UniquePlayerIdentifier uniqueID = resultReg.getData().get();
 			logger.info("player id is" + uniqueID);
-			return uniqueID.getUniquePlayerID();
+			this.playerID = uniqueID.getUniquePlayerID();
 		}
 	}
 	
-	public void sendHalfMap(String playerID) {
-		//Boolean success = false;
+	public void sendHalfMap() {
 		
 		//System.out.println("try to send map 1");
 		PlayerHalfMap playerHalfMap;
@@ -78,9 +79,9 @@ public class NetworkController {
 		
 		Mono<ResponseEnvelope> sendHalfMap = baseWebClient.method(HttpMethod.POST)
 				.uri("/" + gameID + "/halfmaps")
-				.body(BodyInserters.fromValue(playerHalfMap)) // specify the data which is set to the server
+				.body(BodyInserters.fromValue(playerHalfMap)) 
 				.retrieve()
-				.bodyToMono(ResponseEnvelope.class); // specify the object returned by the server
+				.bodyToMono(ResponseEnvelope.class); 
 		System.out.println("Success in Half Map");
 		ResponseEnvelope resultReg = sendHalfMap.block();
 		
@@ -95,27 +96,8 @@ public class NetworkController {
 	//	System.out.println("network map done!!");
 	}
 	
-public EPlayerState getGameUpdate(String playerID) {
-		
-	Mono<ResponseEnvelope> webAccess = baseWebClient.method(HttpMethod.GET).uri("/" + gameID + "/states" + "/" +playerID) 
-			.retrieve().bodyToMono(ResponseEnvelope.class); 
 
-	ResponseEnvelope<GameState> resultReg = webAccess.block();
-	
-	if (resultReg.getState() == ERequestState.Error) {
-		logger.error("Client error, errormessage by getGameUpdateToSendMap: " + resultReg.getExceptionMessage());
-	} else {
-		if(resultReg.getData().isPresent()) {
-			return converter.getPlayerStateUpdate(resultReg, playerID);
-		}else {
-			getGameUpdate(playerID);
-		}
-	}
-	return EPlayerState.WAIT;
-		
-	}
-	
-public GameState getGameState(String playerID) {
+public GameState getGameState() {
 	Mono<ResponseEnvelope> webAccess = baseWebClient.method(HttpMethod.GET).uri("/" + gameID + "/states" + "/" +playerID) 
 			.retrieve().bodyToMono(ResponseEnvelope.class); 
 
@@ -124,24 +106,25 @@ public GameState getGameState(String playerID) {
 	
 	if (resultReg.getState() == ERequestState.Error) {
 		logger.error("Client error, errormessage by getGameState: " + resultReg.getExceptionMessage());
+		System.out.println("Client error, errormessage by getGameState: " + resultReg.getExceptionMessage());
 	} else {
 		if(resultReg.getData().isPresent()) {
 			gameState = resultReg.getData().get();
 			
-		}else {
-			getGameState(playerID);
 		}
 	}
         return gameState;
 }
 
 
-public void sendMove(PlayerMove move) {
+public void sendMove(EPlayerMove move) {
 	
-
+	EMove serverMove = converter.convertToServerMove(move);
+	PlayerMove playerMove = PlayerMove.of(playerID, serverMove);
+	
 	Mono<ResponseEnvelope> webAccess = baseWebClient.method(HttpMethod.POST)
 			.uri("/" + gameID + "/moves")
-			.body(BodyInserters.fromValue(move)).retrieve().bodyToMono(ResponseEnvelope.class);
+			.body(BodyInserters.fromValue(playerMove)).retrieve().bodyToMono(ResponseEnvelope.class);
 	
 	ResponseEnvelope<UniquePlayerIdentifier> resultReg = webAccess.block();
 	
@@ -151,6 +134,11 @@ public void sendMove(PlayerMove move) {
 	}else {
 		logger.info("move sent");
 	} 
+}
+
+public GameProperties getNewGameProperties() {
+   GameProperties properties = converter.getGameProperties(getGameState(), playerID);
+   return properties;
 }
 
 }
