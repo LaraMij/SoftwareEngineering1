@@ -12,6 +12,7 @@ import org.springframework.web.reactive.function.BodyInserters;
 import org.springframework.web.reactive.function.client.WebClient;
 
 import client.converters.NetworkConverter;
+import client.exceptions.player.PlayerNotFoundException;
 import client.map.Coordinate;
 import client.map.Field;
 import client.models.GameProperties;
@@ -29,10 +30,10 @@ import reactor.core.publisher.Mono;
 
 public class NetworkController {
 
-	private WebClient baseWebClient;
-	private String gameID;
+	private final WebClient baseWebClient;
+	private final String gameID;
 	private String playerID;
-	private NetworkConverter converter;
+	private final NetworkConverter converter;
 
 	private static Logger logger = LoggerFactory.getLogger(NetworkController.class);
 
@@ -45,7 +46,7 @@ public class NetworkController {
 				.defaultHeader(HttpHeaders.ACCEPT, MediaType.APPLICATION_XML_VALUE).build();
 	}
 
-	public void playerRegistration(String firstName, String lastName, String uaccount) {
+	public void registerPlayer(String firstName, String lastName, String uaccount) throws PlayerNotFoundException {
 
 		PlayerRegistration player = new PlayerRegistration(firstName, lastName, uaccount);
 
@@ -58,6 +59,9 @@ public class NetworkController {
 			throw new RuntimeException("Client error, errormessage: " + resultReg.getExceptionMessage());
 		} else {
 			UniquePlayerIdentifier uniqueID = resultReg.getData().get();
+			if(uniqueID == null) {
+				throw new PlayerNotFoundException();
+			}
 			logger.info("player id is" + uniqueID);
 			this.playerID = uniqueID.getUniquePlayerID();
 		}
@@ -85,11 +89,9 @@ public class NetworkController {
 			System.out.println(resultReg.getExceptionMessage());
 			
 		} else {
-			//System.out.println("Sending half map worked!");
 			logger.info("sending Half-Map worked");
 		}
-		
-	//	System.out.println("network map done!!");
+	
 	}
 
 	public GameProperties getGameState() {
@@ -130,12 +132,4 @@ public class NetworkController {
 			logger.info("move sent");
 		} 
 	}
-	
-	/*
-    //first time creating game properties gives me back an empty map and i don't want that
-	public GameProperties getNewGameProperties() {
-		
-		return converter.getGameProperties(getGameState(), playerID);
-	}
-*/
 }

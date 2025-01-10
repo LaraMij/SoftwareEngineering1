@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="views.MapPrinterTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2025-01-10T21:25:07" hostname="DESKTOP-S6EE1JT" time="0.139">
+  <properties/>
+  <testcase name="[1] fieldType=GRASS, expectedColor=[42m" classname="views.MapPrinterTest" time="0.04"/>
+  <testcase name="[2] fieldType=WATER, expectedColor=[44m" classname="views.MapPrinterTest" time="0.012"/>
+  <testcase name="testPrintHalfMap_NotEmpty()" classname="views.MapPrinterTest" time="0.011"/>
+  <testcase name="testPrintFullMap_ContainsEnemyCastle()" classname="views.MapPrinterTest" time="0.005"/>
+  <testcase name="[1] x=1, y=1, fieldType=GRASS, expectedColor=[42m" classname="views.MapPrinterTest" time="0.018"/>
+  <testcase name="[2] x=2, y=2, fieldType=WATER, expectedColor=[44m" classname="views.MapPrinterTest" time="0.005"/>
+  <testcase name="[3] x=3, y=3, fieldType=MOUNTAIN, expectedColor=[43m" classname="views.MapPrinterTest" time="0.007"/>
+  <testcase name="testPrintHalfMap_ContainsGreenForGrass()" classname="views.MapPrinterTest" time="0.026"/>
+  <system-out><![CDATA[generating WATER
+generating MOUNTAIN
+22:25:07.456 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Island found
+generating WATER
+generating MOUNTAIN
+22:25:07.457 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+22:25:07.459 [Test worker] ERROR client.halfMap.MapValidator - Not enough water fields
+22:25:07.459 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Not enough water fields, Corners are not walkable
+generating WATER
+generating MOUNTAIN
+22:25:07.460 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Island found
+generating WATER
+generating MOUNTAIN
+22:25:07.462 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Island found
+generating WATER
+generating MOUNTAIN
+22:25:07.463 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Island found
+generating WATER
+generating MOUNTAIN
+22:25:07.464 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+22:25:07.464 [Test worker] ERROR client.halfMap.MapValidator - Not enough water fields
+Not enough water fields
+generating WATER
+generating MOUNTAIN
+generating WATER
+generating MOUNTAIN
+22:25:07.498 [Test worker] ERROR client.halfMap.MapValidator - Not enough water fields
+22:25:07.498 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+22:25:07.498 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Not enough water fields, Corners are not walkable, Island found
+generating WATER
+generating MOUNTAIN
+22:25:07.500 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+22:25:07.501 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+22:25:07.502 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+22:25:07.503 [Test worker] ERROR client.halfMap.MapValidator - Not enough water fields
+Not enough water fields
+generating WATER
+generating MOUNTAIN
+22:25:07.503 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+22:25:07.504 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Island found
+generating WATER
+generating MOUNTAIN
+22:25:07.505 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Island found
+generating WATER
+generating MOUNTAIN
+22:25:07.506 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+22:25:07.507 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+22:25:07.507 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Corners are not walkable, Island found
+generating WATER
+generating MOUNTAIN
+generating WATER
+generating MOUNTAIN
+22:25:07.512 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+22:25:07.512 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Corners are not walkable, Island found
+generating WATER
+generating MOUNTAIN
+22:25:07.513 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+22:25:07.514 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+22:25:07.514 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Corners are not walkable, Island found
+generating WATER
+generating MOUNTAIN
+generating WATER
+generating MOUNTAIN
+generating WATER
+generating MOUNTAIN
+22:25:07.534 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+22:25:07.535 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Island found
+generating WATER
+generating MOUNTAIN
+22:25:07.535 [Test worker] ERROR client.halfMap.MapValidator - Not enough water fields
+22:25:07.536 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Not enough water fields, Island found
+generating WATER
+generating MOUNTAIN
+22:25:07.536 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+22:25:07.540 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+22:25:07.541 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+generating WATER
+generating MOUNTAIN
+22:25:07.554 [Test worker] ERROR client.halfMap.MapValidator - Not enough water fields
+Not enough water fields
+generating WATER
+generating MOUNTAIN
+22:25:07.555 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+generating WATER
+generating MOUNTAIN
+22:25:07.560 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Island found
+generating WATER
+generating MOUNTAIN
+22:25:07.561 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Island found
+generating WATER
+generating MOUNTAIN
+22:25:07.562 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+22:25:07.563 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Corners are not walkable, Island found
+generating WATER
+generating MOUNTAIN
+generating WATER
+generating MOUNTAIN
+22:25:07.568 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+22:25:07.569 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Corners are not walkable, Island found
+generating WATER
+generating MOUNTAIN
+22:25:07.570 [Test worker] ERROR client.halfMap.MapValidator - Not enough water fields
+22:25:07.571 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Not enough water fields, Corners are not walkable
+generating WATER
+generating MOUNTAIN
+22:25:07.573 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+22:25:07.576 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+22:25:07.577 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Island found
+generating WATER
+generating MOUNTAIN
+22:25:07.579 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+22:25:07.579 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+22:25:07.580 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Corners are not walkable, Island found
+generating WATER
+generating MOUNTAIN
+22:25:07.580 [Test worker] ERROR client.halfMap.MapValidator - Not enough water fields
+22:25:07.580 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+22:25:07.581 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Not enough water fields, Corners are not walkable, Island found
+generating WATER
+generating MOUNTAIN
+22:25:07.581 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+22:25:07.582 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+22:25:07.584 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+22:25:07.584 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Corners are not walkable, Island found
+generating WATER
+generating MOUNTAIN
+22:25:07.585 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+22:25:07.586 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+22:25:07.586 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Corners are not walkable, Island found
+generating WATER
+generating MOUNTAIN
+22:25:07.587 [Test worker] ERROR client.halfMap.MapValidator - Not enough water fields
+Not enough water fields
+generating WATER
+generating MOUNTAIN
+22:25:07.587 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+22:25:07.588 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+22:25:07.588 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Island found
+generating WATER
+generating MOUNTAIN
+22:25:07.589 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+22:25:07.589 [Test worker] ERROR client.halfMap.MapValidator - Island found
+Corners are not walkable, Island found
+generating WATER
+generating MOUNTAIN
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

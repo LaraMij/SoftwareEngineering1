@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="map.MapSplitterTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2025-01-10T21:25:08" hostname="DESKTOP-S6EE1JT" time="0.052">
+  <properties/>
+  <testcase name="testGetHalf" classname="map.MapSplitterTest" time="0.052"/>
+  <system-out><![CDATA[22:25:08.939 [Test worker] ERROR client.map.MapSplitter - this dimension for a map is not allowed
+MY start x,y 0 0my end x,y 0 0
+my half size 1
+enemy size + 49
+my half size 1
+enemy size + 49
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

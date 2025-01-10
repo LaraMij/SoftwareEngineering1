@@ -3,7 +3,9 @@ package client.controllers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import client.exceptions.player.PlayerNotFoundException;
 import client.models.GameProperties;
+import client.models.HalfMapModel;
 import client.movement.GoalFinder;
 import client.movement.PathFinder;
 import client.player.EPlayerState;
@@ -11,47 +13,48 @@ import client.player.Player;
 
 public class GameController {
 	
-	private NetworkController network;
-	private MapController mapController;
-	private Player player;
-	private GameProperties gameProperty;
-	private MoveController moveController;
+	private final NetworkController network;
+	private final HalfMapModel halfMapModel;
+	private final Player player;
+	private final GameProperties gameProperty;
+	private final MoveController moveController;
+	private final String gameMode;
 	
 	private static Logger logger = LoggerFactory.getLogger(GameController.class);
 
-	public GameController(String gameMode, NetworkController network, GameProperties gameProperties) {
-		
+	public GameController(String gameMode, NetworkController network, GameProperties gameProperties, HalfMapModel halfMapModel) {
 		this.network = network;
 	    this.player = new Player("Lara", "Mijanovic", "laram88");
 	    this.gameProperty = gameProperties;
-	    this.mapController = new MapController();
+	    this.halfMapModel = halfMapModel;
 	    this.moveController = new MoveController(new GoalFinder(), new PathFinder());
+	    this.gameMode = gameMode;
 	}
 
 	public void playGame() {
+		int counter = 0;
 		registerPlayer();
 		waitForMyTurn();
 		sendHalfMapToNetwork();
-		while(true) {
-			waitForMyTurn();
-			checkIfGameOver(gameProperty.isGameOver());
+		waitForMyTurn();
+		while(!gameProperty.isGameOver()) {
+            
+			logger.info("This is move number: " + counter++);
 			network.sendMove(moveController.nextMove(gameProperty));
-			updateGameProperties();
-		}
-	}
-	
-	private void checkIfGameOver(boolean isGameOver) {
-		if(isGameOver) {
-			System.exit(0);
+			waitForMyTurn();
 		}
 	}
 	
 	private void sendHalfMapToNetwork() {
-		this.network.sendHalfMap(this.mapController.createNewHalfMap());
+		this.network.sendHalfMap(this.halfMapModel.createNewHalfMap());
 	}
 
 	private void registerPlayer() {
-		network.playerRegistration(player.getFirstName(), player.getLastName(), player.getUaccount());
+		try {
+			network.registerPlayer(player.getFirstName(), player.getLastName(), player.getUaccount());
+		} catch (PlayerNotFoundException e) {
+			e.printStackTrace();
+		}
 	}
 	
 	public void waitForMyTurn() {
@@ -62,7 +65,7 @@ public class GameController {
 				Thread.sleep(100);
 				updateGameProperties();
 				state = gameProperty.getCurrentPlayerState();
-				logger.info("waiting");
+				logger.info("Waiting for my turn");
 			} catch (InterruptedException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();

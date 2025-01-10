@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="map.GeneratedHalfMapTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2025-01-10T21:25:07" hostname="DESKTOP-S6EE1JT" time="0.015">
+  <properties/>
+  <testcase name="testGetNeighbors_AllNeighbors()" classname="map.GeneratedHalfMapTest" time="0.004"/>
+  <testcase name="testGenerateValidMap()" classname="map.GeneratedHalfMapTest" time="0.007"/>
+  <testcase name="testGetNeighbors_OnlyReachable()" classname="map.GeneratedHalfMapTest" time="0.002"/>
+  <system-out><![CDATA[generating WATER
+generating MOUNTAIN
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

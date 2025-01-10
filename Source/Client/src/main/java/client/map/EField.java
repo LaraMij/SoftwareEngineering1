@@ -2,8 +2,8 @@ package client.map;
 
 public enum EField {
 	GRASS(1),
-	MOUNTAIN(1000),
-	WATER(2000000);
+	MOUNTAIN(200),
+	WATER(200000000);
 	
 	private int weight;
 

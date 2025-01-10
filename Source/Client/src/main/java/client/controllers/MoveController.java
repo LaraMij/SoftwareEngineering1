@@ -5,7 +5,10 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
-import client.halfMap.GeneratedHalfMap;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import client.halfMap.HalfMapGenerator;
 import client.map.Coordinate;
 import client.map.EField;
 import client.map.ETreasure;
@@ -15,15 +18,17 @@ import client.models.GameProperties;
 import client.movement.EPlayerMove;
 import client.movement.GoalFinder;
 import client.movement.PathFinder;
-import messagesbase.messagesfromserver.ETreasureState;
 
 public class MoveController {
-	private GoalFinder goalFinder;
-	private PathFinder pathFinder;
-	private Set<Coordinate> visited;
-	private MapSplitter splitter;
+	private final GoalFinder goalFinder;
+	private final PathFinder pathFinder;
+	private final Set<Coordinate> visited;
+	private final MapSplitter splitter;
 	private List<Coordinate> currentPath;
 	private boolean pathToEnemyCalculated = false;
+	
+	private static Logger logger = LoggerFactory.getLogger(MoveController.class);
+	
 	public MoveController(GoalFinder goalFinder, PathFinder pathFinder) {
 		this.goalFinder = goalFinder;
 		this.pathFinder = pathFinder;
@@ -32,45 +37,37 @@ public class MoveController {
 		this.currentPath = new LinkedList<>();
 	}
 	
-	
-	private void printStatus(GameProperties gameProperty) {
-		System.out.println(
-				
-		"Treasure found: " + gameProperty.isTreasureFound() + "\n" +
-		"Emptied path : " + gameProperty.getEmptiedPathAfterTreasureFound() + "\n" +
-		"Is path empty: " + currentPath.isEmpty() + "\n" +
-		"Path to Enemy calculated: " + pathToEnemyCalculated + "\n"
-		);
-	}
-	
 	public EPlayerMove nextMove(GameProperties gameProperty) {
-		printStatus(gameProperty);
+		
 		if(gameProperty.isTreasureFound() && !gameProperty.getEmptiedPathAfterTreasureFound()) {
-			
 			currentPath = new LinkedList<>();
 			gameProperty.setEmptiedPathAfterTreasureFound(true);
 		}
-		
+		 
 		Coordinate myPosition = gameProperty.getMyPlayerPosition();
 		EPlayerMove currentMove;
 		visited.add(myPosition);
 		Field field = gameProperty.getCurrentMap().getClientMap().get(myPosition);
+		
 		if(field.getTerrain() == EField.MOUNTAIN) {
-			List<Coordinate> neighbours = GeneratedHalfMap.getNeighbors(myPosition, false);
-			for(Coordinate neighbour : neighbours) {
-				Field neigbourField = gameProperty.getCurrentMap().getClientMap().get(neighbour);
-				if(neigbourField.getTreasureState() == ETreasure.NO_TREASURE && !neigbourField.isEnemyCastleHere() && neigbourField.getTerrain() == EField.GRASS) {
-					visited.add(neighbour);
-				}
+			visitMouintainNeigbours(gameProperty,myPosition);
+			
+			boolean isTreasureSeen = gameProperty.getCurrentMap().getTreasurePosition().isPresent() && !gameProperty.isTreasureFound();
+			boolean isEnemyCastleSeen = gameProperty.getCurrentMap().getEnemyCastlePosition().isPresent() && gameProperty.isTreasureFound();
+			boolean isgoalSeen = !currentPath.isEmpty() && visited.contains(currentPath.getLast());
+		
+			if(isTreasureSeen || isEnemyCastleSeen || isgoalSeen) {
+				currentPath = new LinkedList<>();
 			}
 		}
+		
 		if(!pathToEnemyCalculated && gameProperty.isTreasureFound() &&
 				splitter.isWithinMyMapHalfBounds(gameProperty.getMyPlayerPosition())) {
 			calculatePathToEnemyMap(gameProperty);
 		} else if(
 				(currentPath.isEmpty() && !gameProperty.isTreasureFound() && !pathToEnemyCalculated) ||
 				(currentPath.isEmpty() && gameProperty.isTreasureFound() && pathToEnemyCalculated)) {
-			System.out.println("current path list is empty");
+			logger.info("current path list is empty");
 			calculateNewPath(gameProperty);
 		} 
 		
@@ -92,7 +89,7 @@ public class MoveController {
 	    
 	    currentMove = getMoveDirection(myPosition, nextCoordinate);	
 	    
-	    System.out.println("current move is before sending " + currentMove + " the coordinate for the goal is " + nextCoordinate 
+	    logger.info("current move is before sending " + currentMove + " the coordinate for the goal is " + nextCoordinate 
 	    		+" and	I am at " + myPosition  );
 	    return currentMove;
 	}
@@ -109,7 +106,7 @@ public class MoveController {
 					splitter.isPlayerIsOnUpperSide()
 					);
 			Coordinate start = gameProperty.getMyPlayerPosition();
-			 Set<Coordinate>mapHalf = splitter.getHalf(gameProperty, gameProperty.isTreasureFound(), pathToEnemyCalculated);
+			Set<Coordinate> mapHalf = splitter.getHalf(gameProperty, gameProperty.isTreasureFound(), pathToEnemyCalculated);
 			currentPath = pathFinder.calculateShortestPath(gameProperty.getCurrentMap(), start, enemyBorderCoordinate, 
 					mapHalf, visited);
 			
@@ -128,7 +125,7 @@ public class MoveController {
 		Coordinate goal = goalFinder.getGoal(gameProperty, visited, mapHalfCoordinates);
 		System.out.println(myPosition+ " " + goal +" "+ gameProperty.isTreasureFound());
 		currentPath = pathFinder.calculateShortestPath(gameProperty.getCurrentMap(), myPosition, goal, mapHalfCoordinates, visited);
-		System.out.println("my position = "+myPosition + " currentPath index 0 = " + currentPath.get(0));
+		logger.info("my position = "+myPosition + " currentPath index 0 = " + currentPath.get(0));
 	}
 	
 	
@@ -145,6 +142,20 @@ public class MoveController {
 		} else if (dx == 0 && dy == -1) {
 			return EPlayerMove.UP;
 		}
-		throw new IllegalArgumentException("Invalid move from " + from.getCoordinatesToString() + " to " + to.getCoordinatesToString());
+		throw new IllegalArgumentException("Invalid move from " + from.toString() + " to " + to.toString());
+	}
+	
+	private void visitMouintainNeigbours(GameProperties gameProperty, Coordinate myPosition) {
+		List<Coordinate> neighbours = HalfMapGenerator.getNeighbors(myPosition, false);
+		for(Coordinate neighbour : neighbours) {
+			if(gameProperty.getCurrentMap().isCoordinateInMapBorders(neighbour)) {
+				Field neigbourField = gameProperty.getCurrentMap().getClientMap().get(neighbour);
+				if(neigbourField.getTreasureState() == ETreasure.NO_TREASURE && !neigbourField.isEnemyCastleHere() && neigbourField.getTerrain() == EField.GRASS) {
+					visited.add(neighbour);
+				}
+			}
+		}
 	}
 }
+
+

@@ -1,0 +1,337 @@
+generating WATER
+generating MOUNTAIN
+generating WATER
+generating MOUNTAIN
+Y22:25:07.356 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+Y22:25:07.362 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+Y22:25:07.364 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+Y22:25:07.367 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+M22:25:07.369 [Test worker] ERROR client.halfMap.MapValidator - Island found
+generating WATER
+generating MOUNTAIN
+Y22:25:07.376 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+Corners are not walkable
+generating WATER
+generating MOUNTAIN
+"!generating WATER
+"!generating MOUNTAIN
+"!M22:25:07.456 [Test worker] ERROR client.halfMap.MapValidator - Island found
+"!Island found
+"!generating WATER
+"!generating MOUNTAIN
+"!Y22:25:07.457 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+"!Corners are not walkable
+"!generating WATER
+"!generating MOUNTAIN
+"!X22:25:07.459 [Test worker] ERROR client.halfMap.MapValidator - Not enough water fields
+"!Y22:25:07.459 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+"!3Not enough water fields, Corners are not walkable
+"!generating WATER
+"!generating MOUNTAIN
+"!M22:25:07.460 [Test worker] ERROR client.halfMap.MapValidator - Island found
+"!Island found
+"!generating WATER
+"!generating MOUNTAIN
+"!M22:25:07.462 [Test worker] ERROR client.halfMap.MapValidator - Island found
+"!Island found
+"!generating WATER
+"!generating MOUNTAIN
+"!M22:25:07.463 [Test worker] ERROR client.halfMap.MapValidator - Island found
+"!Island found
+"!generating WATER
+"!generating MOUNTAIN
+"!Y22:25:07.464 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+"!Corners are not walkable
+"!generating WATER
+"!generating MOUNTAIN
+"!X22:25:07.464 [Test worker] ERROR client.halfMap.MapValidator - Not enough water fields
+"!Not enough water fields
+"!generating WATER
+"!generating MOUNTAIN
+"#generating WATER
+"#generating MOUNTAIN
+"#X22:25:07.498 [Test worker] ERROR client.halfMap.MapValidator - Not enough water fields
+"#Y22:25:07.498 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+"#M22:25:07.498 [Test worker] ERROR client.halfMap.MapValidator - Island found
+"#ANot enough water fields, Corners are not walkable, Island found
+"#generating WATER
+"#generating MOUNTAIN
+"#Y22:25:07.500 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+"#Corners are not walkable
+"#generating WATER
+"#generating MOUNTAIN
+"#Y22:25:07.501 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+"#Corners are not walkable
+"#generating WATER
+"#generating MOUNTAIN
+"#Y22:25:07.502 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+"#Corners are not walkable
+"#generating WATER
+"#generating MOUNTAIN
+"#X22:25:07.503 [Test worker] ERROR client.halfMap.MapValidator - Not enough water fields
+"#Not enough water fields
+"#generating WATER
+"#generating MOUNTAIN
+"#Y22:25:07.503 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+"#Corners are not walkable
+"#generating WATER
+"#generating MOUNTAIN
+"#M22:25:07.504 [Test worker] ERROR client.halfMap.MapValidator - Island found
+"#Island found
+"#generating WATER
+"#generating MOUNTAIN
+"#M22:25:07.505 [Test worker] ERROR client.halfMap.MapValidator - Island found
+"#Island found
+"#generating WATER
+"#generating MOUNTAIN
+"#Y22:25:07.506 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+"#Corners are not walkable
+"#generating WATER
+"#generating MOUNTAIN
+"#Y22:25:07.507 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+"#M22:25:07.507 [Test worker] ERROR client.halfMap.MapValidator - Island found
+"#(Corners are not walkable, Island found
+"#generating WATER
+"#generating MOUNTAIN
+"$generating WATER
+"$generating MOUNTAIN
+"$Y22:25:07.512 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+"$M22:25:07.512 [Test worker] ERROR client.halfMap.MapValidator - Island found
+"$(Corners are not walkable, Island found
+"$generating WATER
+"$generating MOUNTAIN
+"$Y22:25:07.513 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+"$Corners are not walkable
+"$generating WATER
+"$generating MOUNTAIN
+"$Y22:25:07.514 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+"$M22:25:07.514 [Test worker] ERROR client.halfMap.MapValidator - Island found
+"$(Corners are not walkable, Island found
+"$generating WATER
+"$generating MOUNTAIN
+"%generating WATER
+"%generating MOUNTAIN
+"&generating WATER
+"&generating MOUNTAIN
+"&Y22:25:07.534 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+"&Corners are not walkable
+"&generating WATER
+"&generating MOUNTAIN
+"&M22:25:07.535 [Test worker] ERROR client.halfMap.MapValidator - Island found
+"&Island found
+"&generating WATER
+"&generating MOUNTAIN
+"&X22:25:07.535 [Test worker] ERROR client.halfMap.MapValidator - Not enough water fields
+"&M22:25:07.536 [Test worker] ERROR client.halfMap.MapValidator - Island found
+"&'Not enough water fields, Island found
+"&generating WATER
+"&generating MOUNTAIN
+"&Y22:25:07.536 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+"&Corners are not walkable
+"&generating WATER
+"&generating MOUNTAIN
+"&Y22:25:07.540 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+"&Corners are not walkable
+"&generating WATER
+"&generating MOUNTAIN
+"&Y22:25:07.541 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+"&Corners are not walkable
+"&generating WATER
+"&generating MOUNTAIN
+"'generating WATER
+"'generating MOUNTAIN
+"'X22:25:07.554 [Test worker] ERROR client.halfMap.MapValidator - Not enough water fields
+"'Not enough water fields
+"'generating WATER
+"'generating MOUNTAIN
+"'Y22:25:07.555 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+"'Corners are not walkable
+"'generating WATER
+"'generating MOUNTAIN
+"(generating WATER
+"(generating MOUNTAIN
+"(M22:25:07.560 [Test worker] ERROR client.halfMap.MapValidator - Island found
+"(Island found
+"(generating WATER
+"(generating MOUNTAIN
+"(M22:25:07.561 [Test worker] ERROR client.halfMap.MapValidator - Island found
+"(Island found
+"(generating WATER
+"(generating MOUNTAIN
+"(Y22:25:07.562 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+"(M22:25:07.563 [Test worker] ERROR client.halfMap.MapValidator - Island found
+"((Corners are not walkable, Island found
+"(generating WATER
+"(generating MOUNTAIN
+")generating WATER
+")generating MOUNTAIN
+")Y22:25:07.568 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+")M22:25:07.569 [Test worker] ERROR client.halfMap.MapValidator - Island found
+")(Corners are not walkable, Island found
+")generating WATER
+")generating MOUNTAIN
+")X22:25:07.570 [Test worker] ERROR client.halfMap.MapValidator - Not enough water fields
+")Y22:25:07.571 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+")3Not enough water fields, Corners are not walkable
+")generating WATER
+")generating MOUNTAIN
+")Y22:25:07.573 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+")Corners are not walkable
+")generating WATER
+")generating MOUNTAIN
+")Y22:25:07.576 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+")Corners are not walkable
+")generating WATER
+")generating MOUNTAIN
+")M22:25:07.577 [Test worker] ERROR client.halfMap.MapValidator - Island found
+")Island found
+")generating WATER
+")generating MOUNTAIN
+")Y22:25:07.579 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+")Corners are not walkable
+")generating WATER
+")generating MOUNTAIN
+")Y22:25:07.579 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+")M22:25:07.580 [Test worker] ERROR client.halfMap.MapValidator - Island found
+")(Corners are not walkable, Island found
+")generating WATER
+")generating MOUNTAIN
+")X22:25:07.580 [Test worker] ERROR client.halfMap.MapValidator - Not enough water fields
+")Y22:25:07.580 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+")M22:25:07.581 [Test worker] ERROR client.halfMap.MapValidator - Island found
+")ANot enough water fields, Corners are not walkable, Island found
+")generating WATER
+")generating MOUNTAIN
+")Y22:25:07.581 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+")Corners are not walkable
+")generating WATER
+")generating MOUNTAIN
+")Y22:25:07.582 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+")Corners are not walkable
+")generating WATER
+")generating MOUNTAIN
+")Y22:25:07.584 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+")M22:25:07.584 [Test worker] ERROR client.halfMap.MapValidator - Island found
+")(Corners are not walkable, Island found
+")generating WATER
+")generating MOUNTAIN
+")Y22:25:07.585 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+")Corners are not walkable
+")generating WATER
+")generating MOUNTAIN
+")Y22:25:07.586 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+")M22:25:07.586 [Test worker] ERROR client.halfMap.MapValidator - Island found
+")(Corners are not walkable, Island found
+")generating WATER
+")generating MOUNTAIN
+")X22:25:07.587 [Test worker] ERROR client.halfMap.MapValidator - Not enough water fields
+")Not enough water fields
+")generating WATER
+")generating MOUNTAIN
+")Y22:25:07.587 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+")Corners are not walkable
+")generating WATER
+")generating MOUNTAIN
+")Y22:25:07.588 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+")Corners are not walkable
+")generating WATER
+")generating MOUNTAIN
+")M22:25:07.588 [Test worker] ERROR client.halfMap.MapValidator - Island found
+")Island found
+")generating WATER
+")generating MOUNTAIN
+")Y22:25:07.589 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
+")M22:25:07.589 [Test worker] ERROR client.halfMap.MapValidator - Island found
+")(Corners are not walkable, Island found
+")generating WATER
+")generating MOUNTAIN
++*generating WATER
++*generating MOUNTAIN
++*M22:25:07.620 [Test worker] ERROR client.halfMap.MapValidator - Island found
++*Island found
++*generating WATER
++*generating MOUNTAIN
++*generating WATER
++*generating MOUNTAIN
++*AGRASS GRASS WATER GRASS GRASS WATER GRASS MOUNTAIN GRASS GRASS 
++*DGRASS MOUNTAIN WATER WATER GRASS WATER GRASS MOUNTAIN GRASS WATER 
++*MGRASS MOUNTAIN GRASS MOUNTAIN MOUNTAIN MOUNTAIN WATER GRASS MOUNTAIN GRASS 
++*DGRASS MOUNTAIN GRASS GRASS GRASS GRASS GRASS GRASS MOUNTAIN GRASS 
++*DWATER GRASS WATER GRASS GRASS MOUNTAIN GRASS MOUNTAIN GRASS GRASS 
++*>GRASS GRASS GRASS GRASS GRASS GRASS WATER WATER GRASS GRASS 
++*GWATER GRASS GRASS MOUNTAIN MOUNTAIN GRASS GRASS GRASS MOUNTAIN GRASS 
++*GGRASS MOUNTAIN GRASS MOUNTAIN WATER GRASS MOUNTAIN GRASS WATER GRASS 
++*GGRASS MOUNTAIN GRASS GRASS MOUNTAIN GRASS GRASS MOUNTAIN GRASS GRASS 
++*DGRASS WATER WATER GRASS MOUNTAIN GRASS GRASS MOUNTAIN GRASS GRASS 
+ +*ÒWARNING: A Java agent has been loaded dynamically (C:\Users\laram\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.14.8\ae6ebe485f3bcd0a1e20241488a32e6400a501ef\byte-buddy-agent-1.14.8.jar)
+ +*rWARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+ +*sWARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+ +*VWARNING: Dynamic loading of agents will be disallowed by default in a future release
++* MY start x,y 0 0my end x,y 9 4
++*my half size 50
++*enemy size + 50
++*1Coordinate[x=0, y=0] Coordinate[x=0, y=1] false
++,generating WATER
++,generating MOUNTAIN
++,Y22:25:08.864 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
++,Corners are not walkable
++,generating WATER
++,generating MOUNTAIN
++,Y22:25:08.865 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
++,Corners are not walkable
++,generating WATER
++,generating MOUNTAIN
++,Y22:25:08.866 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
++,Corners are not walkable
++,generating WATER
++,generating MOUNTAIN
++,Y22:25:08.868 [Test worker] ERROR client.halfMap.MapValidator - Corners are not walkable
++,M22:25:08.868 [Test worker] ERROR client.halfMap.MapValidator - Island found
++,(Corners are not walkable, Island found
++,generating WATER
++,generating MOUNTAIN
++,generating WATER
++,generating MOUNTAIN
++,>GRASS GRASS GRASS GRASS GRASS GRASS GRASS GRASS GRASS GRASS 
++,MGRASS MOUNTAIN MOUNTAIN MOUNTAIN GRASS WATER GRASS MOUNTAIN GRASS MOUNTAIN 
++,AWATER WATER GRASS WATER MOUNTAIN GRASS GRASS GRASS GRASS GRASS 
++,JGRASS WATER WATER GRASS MOUNTAIN WATER MOUNTAIN MOUNTAIN MOUNTAIN GRASS 
++,>GRASS GRASS GRASS GRASS GRASS GRASS GRASS GRASS GRASS GRASS 
++,AGRASS GRASS GRASS GRASS WATER GRASS MOUNTAIN GRASS GRASS GRASS 
++,MGRASS MOUNTAIN GRASS MOUNTAIN MOUNTAIN MOUNTAIN GRASS GRASS MOUNTAIN GRASS 
++,DWATER WATER MOUNTAIN GRASS GRASS GRASS WATER MOUNTAIN GRASS GRASS 
++,GGRASS GRASS MOUNTAIN GRASS MOUNTAIN GRASS WATER GRASS MOUNTAIN WATER 
++,>GRASS GRASS GRASS GRASS WATER WATER GRASS GRASS GRASS GRASS 
++-generating WATER
++-generating MOUNTAIN
++-generating WATER
++-generating MOUNTAIN
++->GRASS GRASS WATER GRASS GRASS GRASS WATER GRASS GRASS GRASS 
++-JGRASS MOUNTAIN MOUNTAIN MOUNTAIN GRASS WATER GRASS GRASS GRASS MOUNTAIN 
++-JWATER MOUNTAIN GRASS GRASS MOUNTAIN MOUNTAIN GRASS MOUNTAIN GRASS GRASS 
++-GGRASS GRASS WATER WATER GRASS GRASS MOUNTAIN MOUNTAIN GRASS MOUNTAIN 
++-AGRASS GRASS WATER WATER GRASS MOUNTAIN GRASS GRASS GRASS GRASS 
++-AWATER GRASS GRASS GRASS GRASS WATER GRASS GRASS MOUNTAIN GRASS 
++-JWATER GRASS MOUNTAIN MOUNTAIN GRASS GRASS GRASS MOUNTAIN MOUNTAIN GRASS 
++-JGRASS MOUNTAIN GRASS MOUNTAIN MOUNTAIN GRASS GRASS MOUNTAIN GRASS WATER 
++-DGRASS MOUNTAIN GRASS MOUNTAIN GRASS GRASS GRASS WATER WATER WATER 
++-AGRASS GRASS GRASS GRASS GRASS MOUNTAIN GRASS GRASS GRASS GRASS 
++- MY start x,y 0 0my end x,y 9 4
++-my half size 50
++-enemy size + 50
++-1Coordinate[x=0, y=0] Coordinate[x=0, y=1] false
+/.c22:25:08.939 [Test worker] ERROR client.map.MapSplitter - this dimension for a map is not allowed
+/. MY start x,y 0 0my end x,y 0 0
+/.my half size 1
+/.enemy size + 49
+/.my half size 1
+/.enemy size + 49

@@ -5,8 +5,8 @@ import java.beans.PropertyChangeSupport;
 
 import client.map.ClientMap;
 import client.map.Coordinate;
-import client.map.EPlayerPosition;
 import client.player.EPlayerState;
+
 
 public class GameProperties {
 	private ClientMap currentMap;
@@ -40,7 +40,6 @@ public class GameProperties {
 		return currentMap;
 	}
 
-	// map model
 	public void setCurrentMap(ClientMap newMap) {
 		ClientMap oldMap = this.currentMap;
 		this.currentMap = newMap;
@@ -56,6 +55,7 @@ public class GameProperties {
 	public boolean isTreasureFound() {
 		return treasureFound;
 	}
+	
 	public void setEmptiedPathAfterTreasureFound(boolean emptiedPathAfterTreasureFound) {
 		this.emptiedPathAfterTreasureFound = emptiedPathAfterTreasureFound;
 	}

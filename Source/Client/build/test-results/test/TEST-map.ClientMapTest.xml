@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="map.ClientMapTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2025-01-10T21:25:07" hostname="DESKTOP-S6EE1JT" time="0.022">
+  <properties/>
+  <testcase name="testGetEnemyCastlePositionWhenNoCastle()" classname="map.ClientMapTest" time="0.002"/>
+  <testcase name="testGetRowsAndColumns()" classname="map.ClientMapTest" time="0.002"/>
+  <testcase name="testGetClientMap()" classname="map.ClientMapTest" time="0.002"/>
+  <testcase name="testGetMyPlayerPosition()" classname="map.ClientMapTest" time="0.001"/>
+  <testcase name="testGetTreasurePosition()" classname="map.ClientMapTest" time="0.001"/>
+  <testcase name="testCoordinatesToString()" classname="map.ClientMapTest" time="0.001"/>
+  <testcase name="testGetTreasurePositionWhenNoTreasure()" classname="map.ClientMapTest" time="0.001"/>
+  <testcase name="testSizeOfEmptyMap()" classname="map.ClientMapTest" time="0.001"/>
+  <testcase name="testCustomCoordinateToString()" classname="map.ClientMapTest" time="0.001"/>
+  <testcase name="testIsCoordinateInMapBorders()" classname="map.ClientMapTest" time="0.0"/>
+  <testcase name="testGetEnemyCastlePosition()" classname="map.ClientMapTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -11,11 +11,13 @@ import java.util.Set;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import client.exceptions.ValidationException;
 import client.map.Coordinate;
 import client.map.EField;
 import client.map.Field;
+import client.notifications.Notification;
 
-public class MapValidator {
+public class MapValidator { 
 	private final int MIN_MOUNTAIN = 5;
 	private final int MIN_WATER = 7;
 	private final int MIN_GRASS = 25;
@@ -23,12 +25,46 @@ public class MapValidator {
 	private final int HALFMAP_HEIGTH = 5;
 	private static final Logger logger = LoggerFactory.getLogger(MapValidator.class);
 
-	public boolean isMapValid(Map<Coordinate, Field> mapToValidate) {
+	
+	public Notification isMapValid(Map<Coordinate, Field> mapToValidate) {
+		Notification notification = new Notification();
 
-		return (checkTerrainAmount(mapToValidate, EField.WATER, MIN_WATER)
-				&& checkTerrainAmount(mapToValidate, EField.MOUNTAIN, MIN_MOUNTAIN)
-				&& checkTerrainAmount(mapToValidate, EField.GRASS, MIN_GRASS)
-				&& checkIfCornersAreWalkable(mapToValidate) && isMapConnected(mapToValidate));
+		try {
+			checkTerrainAmount(mapToValidate, EField.WATER, MIN_WATER);
+		}catch(ValidationException e) {
+			logger.error("Not enough water fields");
+			notification.addError("Not enough water fields", e);
+		};
+		
+		try {
+			checkTerrainAmount(mapToValidate, EField.MOUNTAIN, MIN_MOUNTAIN);
+		}catch(ValidationException e) {
+			logger.error("Not enough mouintain fields");
+			notification.addError("Not enough mouintain fields", e);
+		};
+		
+		try {
+			checkTerrainAmount(mapToValidate, EField.GRASS, MIN_GRASS);
+		}catch(ValidationException e) {
+			logger.error("Not enough grass fields");
+			notification.addError("Not enough grass fields", e);
+		};
+		
+		try {
+			checkIfCornersAreWalkable(mapToValidate);
+		}catch(ValidationException e) {
+			logger.error("Corners are not walkable");
+			notification.addError("Corners are not walkable", e);
+		};
+		
+		try {
+			isMapConnected(mapToValidate);
+		}catch(ValidationException e) {
+			logger.error("Island found");
+			notification.addError("Island found", e);
+		};
+		
+		return notification;
 	}
 
 	// Method to check if a coordinate is within the map bounds
@@ -42,7 +78,7 @@ public class MapValidator {
 		return x >= 0 && x < HALFMAP_WIDTH && y >= 0 && y < HALFMAP_HEIGTH;
 	}
 
-	private boolean checkTerrainAmount(Map<Coordinate, Field> mapToValidate, EField terrain, int minAmount) {
+	private void checkTerrainAmount(Map<Coordinate, Field> mapToValidate, EField terrain, int minAmount) throws ValidationException {
 
 		int countTerrain = 0;
 
@@ -55,50 +91,14 @@ public class MapValidator {
 
 		if (countTerrain >= minAmount) {
 			logger.trace("printed out true for " + terrain.name());
-			return true;
+			return;
 		}
 		logger.trace("printed out false for " + terrain.name());
-		return false;
+		throw new ValidationException("printed out false for " + terrain.name());
 	}
 
-	/*
-	 * private boolean isEnoughWater(Map<Coordinate, Field> mapToValidate) {
-	 * 
-	 * int countWater = 0;
-	 * 
-	 * for (Map.Entry<Coordinate, Field> oneValue : mapToValidate.entrySet()) {
-	 * Field field = oneValue.getValue(); if (field.getTerrain() == EField.WATER) {
-	 * countWater++; } }
-	 * 
-	 * if (countWater >= this.MIN_WATER) {
-	 * logger.trace("printed out true for minWater"); return true; }
-	 * logger.trace("printed out false for minWater"); return false; }
-	 * 
-	 * private boolean isEnoughMouintains(Map<Coordinate, Field> mapToValidate) {
-	 * 
-	 * int countMouintains = 0;
-	 * 
-	 * for (Map.Entry<Coordinate, Field> oneValue : mapToValidate.entrySet()) {
-	 * Field field = oneValue.getValue(); if (field.getTerrain() == EField.MOUNTAIN)
-	 * { countMouintains++; } }
-	 * 
-	 * if (countMouintains >= this.MIN_MOUNTAINS) {
-	 * logger.trace("printed out true for minMount"); return true; }
-	 * logger.trace("printed out false for minMount"); return false; }
-	 * 
-	 * private boolean isEnoughGrass(Map<Coordinate, Field> mapToValidate) {
-	 * 
-	 * int countWater = 0;
-	 * 
-	 * for (Map.Entry<Coordinate, Field> oneValue : mapToValidate.entrySet()) {
-	 * Field field = oneValue.getValue(); if (field.getTerrain() == EField.GRASS) {
-	 * countWater++; } }
-	 * 
-	 * if (countWater >= this.MIN_GRASS) {
-	 * logger.trace("printed out true for minGrass"); return true; }
-	 * logger.trace("printed out false for minGrass"); return false; }
-	 */
-	private boolean checkIfCornersAreWalkable(Map<Coordinate, Field> mapToValidate) {
+
+	private void checkIfCornersAreWalkable(Map<Coordinate, Field> mapToValidate)throws ValidationException {
 
 		Map<Coordinate, Field> map = mapToValidate;
 
@@ -150,24 +150,22 @@ public class MapValidator {
 
 		if (leftEdgeWaterCount > 2) {
 			logger.trace("Left edge has too much water: " + leftEdgeWaterCount);
-			return false;
+			throw new ValidationException("Left edge has too much water: " + leftEdgeWaterCount);
 		}
 		if (rightEdgeWaterCount > 2) {
 			logger.trace("Right edge has too much water: " + rightEdgeWaterCount);
-			return false;
+			throw new ValidationException("Right edge has too much water: " + rightEdgeWaterCount);
 		}
 		if (topEdgeWaterCount > 2) {
 			logger.trace("Top edge has too much water: " + topEdgeWaterCount);
-			return false;
+			throw new ValidationException("Top edge has too much water: " + topEdgeWaterCount);
 		}
 		if (bottomEdgeWaterCount > 2) {
 			logger.trace("Bottom edge has too much water: " + bottomEdgeWaterCount);
-			return false;
+			throw new ValidationException("Bottom edge has too much water: " + bottomEdgeWaterCount);
 		}
 
 		logger.trace("All edges are walkable");
-
-		return true;
 	}
 
 	private Coordinate getFirstWalkableField(Map<Coordinate, Field> mapToValidate) {
@@ -188,7 +186,7 @@ public class MapValidator {
 		return start;
 	}
 
-	private boolean isMapConnected(Map<Coordinate, Field> mapToValidate) {
+	private void isMapConnected(Map<Coordinate, Field> mapToValidate) throws ValidationException {
 
 		Coordinate start = getFirstWalkableField(mapToValidate);
 
@@ -235,12 +233,12 @@ public class MapValidator {
 			if ((terrain == EField.GRASS || terrain == EField.MOUNTAIN) && !visited.contains(entry.getKey())) {
 				logger.info("island");
 
-				return false; // There is a disconnected grass or mouintain tile
+				throw new ValidationException("island was found in the map"); // There is a disconnected grass or mouintain tile
 			}
 		}
 		logger.info("no island");
 
-		return true; // All grass and mouintain tiles are connected
+		 // All grass and mouintain tiles are connected
 	}
 
 	private List<Coordinate> getNeighbors(Coordinate coord) {

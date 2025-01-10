@@ -11,6 +11,7 @@ import java.util.Set;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import client.exceptions.network.NetworkConverterIllegalArgumentException;
 import client.map.ClientMap;
 import client.map.Coordinate;
 import client.map.EField;
@@ -34,11 +35,11 @@ import messagesbase.messagesfromserver.FullMapNode;
 import messagesbase.messagesfromserver.GameState;
 import messagesbase.messagesfromserver.PlayerState;
 
-public class NetworkConverter {
+public class NetworkConverter {  
 
 	private static Logger logger = LoggerFactory.getLogger(NetworkConverter.class);
 	
-	public PlayerHalfMap converMyMapToServerMap(String playerID, Map<Coordinate,Field>halfMap) {
+	public PlayerHalfMap converMyMapToServerMap(String playerID, Map<Coordinate,Field> halfMap) {
 		
 		Set<PlayerHalfMapNode> clientHalfMapNodes = new HashSet<>();
 		
@@ -61,10 +62,9 @@ public class NetworkConverter {
 	    };
 	}
 
-	private EField convertTerrainToField(ETerrain terrain) {
-		
+	private EField convertTerrainToField(ETerrain terrain) {		
 		if (terrain == null) {
-			throw new IllegalArgumentException("Invalid terrain type for node: " + terrain.toString());
+			throw new NetworkConverterIllegalArgumentException("Terrain can't be null" );
 		}
 		return switch (terrain) {
 		case Water -> EField.WATER;
@@ -74,7 +74,9 @@ public class NetworkConverter {
 	}
 
 	private EFortPosition convertFortStateToFortPosition(EFortState state) {
-		
+		if (state == null) {
+			throw new NetworkConverterIllegalArgumentException("FortState can't be null" );
+		}
 		return switch (state) {
 		case EnemyFortPresent -> EFortPosition.ENEMY_FORT;
 		case MyFortPresent -> EFortPosition.MY_FORT;
@@ -82,16 +84,20 @@ public class NetworkConverter {
 		};
 	}
 
-	public ETreasure convertTreasureStateToTreasure(ETreasureState state) {
-		
+	private ETreasure convertTreasureStateToTreasure(ETreasureState state) {
+		if (state == null) {
+			throw new NetworkConverterIllegalArgumentException("ETreasureState can't be null" );
+		}
 		return switch (state) {
 		case MyTreasureIsPresent -> ETreasure.MY_TREASURE;
 		case NoOrUnknownTreasureState -> ETreasure.NO_TREASURE;
 		};
 	}
 
-	public EPlayerPosition convertPlayerPositionStateToPlayerPosition(EPlayerPositionState position) {
-		
+	private EPlayerPosition convertPlayerPositionStateToPlayerPosition(EPlayerPositionState position) {
+		if (position == null) {
+			throw new NetworkConverterIllegalArgumentException("EPlayerPositionState can't be null" );
+		}
 		return switch (position) {
 		case MyPlayerPosition -> EPlayerPosition.MY_PLAYER;
 		case EnemyPlayerPosition -> EPlayerPosition.ENEMY;
@@ -100,8 +106,10 @@ public class NetworkConverter {
 		};
 	}
 	
-	public EPlayerState convertPlayerGameStateToPlayerState(EPlayerGameState playerState) {
-		//tab everywhere
+	private EPlayerState convertPlayerGameStateToPlayerState(EPlayerGameState playerState) {
+		if (playerState == null) {
+			throw new NetworkConverterIllegalArgumentException("EPlayerGameState can't be null" );
+		}
 		return switch(playerState) {
 			case MustWait -> EPlayerState.WAIT;
 			case MustAct -> EPlayerState.ACT;
@@ -156,7 +164,7 @@ public class NetworkConverter {
 					currentNode.getPlayerPositionState());
 
 			if (currentPosition == EPlayerPosition.MY_PLAYER || currentPosition == currentPosition.BOTH_PLAYERS) {
-				System.out.println("my position from server is " + currentNode.toString());
+				logger.info("my position from server is " + currentNode.toString());
 			}
 
 			setOfXs.add(currentNode.getX());
@@ -179,8 +187,8 @@ public class NetworkConverter {
 		EPlayerState newState = getPlayerStateUpdate(gameState, playerID);
 		boolean myTreasureFound = isTreasureFound(gameState, playerID);
 
-		GameProperties gp = new GameProperties(newMap, myTreasureFound, newState);
+		GameProperties gameProperties = new GameProperties(newMap, myTreasureFound, newState);
 
-		return gp;
+		return gameProperties;
 	}
 }
